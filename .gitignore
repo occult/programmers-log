@@ -4,3 +4,6 @@ programmers_messages.json
 programmers_messages.txt
 groups_summary.json
 .omc/
+
+# fontes baixadas pelo relatorio/render.sh (OFL, não versionadas)
+relatorio/fonts/
