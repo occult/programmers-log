@@ -1,0 +1,32 @@
+📰 *Programmers.log — edição №001*
+_20 jul → 19 ago 2026 · 975 mensagens · 42 vozes_
+
+Ontem o Granieri pediu uma newsletter do grupo. O felipe falou "vamo ver se o fable resolve one shot". Resolveu. 🫡
+
+*// radar de modelos*
+• Opus 5 lançou dia 24/07 com festa ("custo-benefício extremo") e terminou o mês com ressaca: o Cascão mediu extração caindo pela metade vs 4.8 em prod e voltou atrás. Benchmark próprio > hype.
+• Consenso de efforts: Fable medium/high pra plan, Opus high/xhigh pra execução.
+• Grok 4.6: "10x mais rápido com inteligência muito parecida" (Pedro). Rota econômica: Cursor $20 + opencode.
+
+*// ferramenta do mês*
+Orca (onorca.dev) — testado e aprovado por meio grupo. Desktop + mobile + VPS sincronizados. Receita: Hetzner + Tailscale. "O app mobile eh insano" (Victor).
+
+*// momento do mês*
+O ark, agente de WhatsApp do Raul, respondeu TUDO no dia 11/08 até levar ban moral coletivo. "Grani conseguiu tiltar o ark." Primeiro membro IA banido do Programmers. 🤖
+
+*// placar de quedas (F no chat)*
+29/07 Claude · 06/08 GH Actions ("prod é o novo staging") · 13/08 Fable · 17/08 GitHub+Claude 529 · 18/08 Claude+Cloudflare
+"Tópico mais frequente do grupo: Is Claude Down?" — Ricardo
+
+*// comunidade*
+• Victor lançou microsaas, já com 1º cliente 👏
+• Vaga: Senior Fullstack (Node/React) full remote na Scratch Financial, inglês obrigatório — link com o Kafuri
+• Regra de ouro das cadeiras (Cascão): "se parece um transformer e custa menos de 3~5k, suspeite"
+• App nas lojas: CNPJ sempre. Apple primeiro (gera o D-U-N-S), depois Play Store.
+• Confra: o grupo quer data. Fica em ata.
+
+*// números*
+🏆 Ranking dos tagarelas: Cascão (152) · felipe (130) · lucas mello (95) · Antônio (88) · Vitao (85)
+Pico: 122 msgs no dia 06/08.
+
+_Compilado via whatsmeow + Fable 5, one shot. Edição №002 fecha 19/09._

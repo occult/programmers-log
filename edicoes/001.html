@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Programmers.log №001</title>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#F7F9F7;
+  --ink:#18231E;
+  --muted:#5E6E66;
+  --accent:#0C6B58;
+  --accent-soft:#DCEAE2;
+  --bubble:#E9F1EB;
+  --bubble-line:#D3E0D7;
+  --amber:#A8621A;
+  --amber-soft:#F4E8D8;
+  --rule:#D8E2DB;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1613;
+    --ink:#E3EBE6;
+    --muted:#8FA098;
+    --accent:#3FBF9F;
+    --accent-soft:#16302A;
+    --bubble:#182420;
+    --bubble-line:#24352F;
+    --amber:#D99F58;
+    --amber-soft:#2C2214;
+    --rule:#243029;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1613;
+  --ink:#E3EBE6;
+  --muted:#8FA098;
+  --accent:#3FBF9F;
+  --accent-soft:#16302A;
+  --bubble:#182420;
+  --bubble-line:#24352F;
+  --amber:#D99F58;
+  --amber-soft:#2C2214;
+  --rule:#243029;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Newsreader",Georgia,"Times New Roman",serif;
+  font-size:1.125rem;
+  line-height:1.65;
+}
+.wrap{max-width:42rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+.prompt{
+  font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  font-size:.8125rem;
+  color:var(--muted);
+  margin:0 0 1.25rem;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+.prompt b{color:var(--accent);font-weight:600}
+h1{
+  font-family:"Bricolage Grotesque","Arial Black",sans-serif;
+  font-weight:800;
+  font-size:clamp(3rem,11vw,4.75rem);
+  line-height:.95;
+  letter-spacing:-.02em;
+  margin:0;
+  text-wrap:balance;
+}
+h1 .tld{color:var(--accent)}
+.masthead-meta{
+  display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.75rem;letter-spacing:.04em;
+  color:var(--muted);
+  margin:1.25rem 0 0;
+  padding:.85rem 0;
+  border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--rule);
+}
+.masthead-meta span b{color:var(--ink);font-weight:600}
+.lede{font-size:1.3rem;line-height:1.5;font-weight:500;margin:2.25rem 0 0;text-wrap:balance}
+.lede em{color:var(--accent);font-style:italic}
+p{margin:1.1rem 0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+section{margin-top:3.5rem}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.8125rem;font-weight:500;letter-spacing:.02em;
+  color:var(--muted);
+  margin:0 0 .4rem;
+}
+.eyebrow::before{content:"// ";color:var(--accent);font-weight:600}
+h2{
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-weight:800;font-size:1.9rem;line-height:1.1;
+  letter-spacing:-.01em;
+  margin:0 0 1rem;
+  text-wrap:balance;
+}
+h3{
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-weight:600;font-size:1.2rem;margin:1.75rem 0 .5rem;
+}
+.chat{display:flex;flex-direction:column;gap:.6rem;margin:1.5rem 0;padding:0}
+.bubble{
+  background:var(--bubble);
+  border:1px solid var(--bubble-line);
+  border-radius:.75rem .75rem .75rem .2rem;
+  padding:.6rem .85rem .5rem;
+  max-width:34rem;
+  font-size:1rem;line-height:1.5;
+}
+.bubble .who{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.7rem;font-weight:600;letter-spacing:.03em;
+  color:var(--accent);
+  display:block;margin-bottom:.15rem;
+}
+.bubble .when{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.65rem;color:var(--muted);
+  display:block;text-align:right;margin-top:.2rem;
+}
+.bubble.agent{
+  border-left:3px solid var(--accent);
+  border-radius:.2rem .75rem .75rem .75rem;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.85rem;line-height:1.55;
+}
+.fboard{overflow-x:auto;margin:1.5rem 0}
+.fboard table{
+  border-collapse:collapse;width:100%;
+  font-size:.95rem;
+}
+.fboard th{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);text-align:left;
+  padding:.4rem .75rem .4rem 0;
+  border-bottom:2px solid var(--ink);
+}
+.fboard td{
+  padding:.55rem .75rem .55rem 0;
+  border-bottom:1px solid var(--rule);
+  vertical-align:top;
+}
+.fboard td:first-child{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.85rem;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.ftag{
+  display:inline-block;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.7rem;font-weight:600;
+  background:var(--amber-soft);color:var(--amber);
+  border-radius:.25rem;
+  padding:.1rem .45rem;
+  white-space:nowrap;
+}
+.callout{
+  background:var(--accent-soft);
+  border-radius:.6rem;
+  padding:1rem 1.25rem;
+  margin:1.5rem 0;
+  font-size:1.05rem;
+}
+.callout .who{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.7rem;color:var(--muted);display:block;margin-top:.4rem;
+}
+ul.links{list-style:none;padding:0;margin:1.25rem 0}
+ul.links li{
+  padding:.65rem 0;
+  border-bottom:1px solid var(--rule);
+  font-size:1rem;line-height:1.5;
+}
+ul.links li:first-child{border-top:1px solid var(--rule)}
+ul.links .src{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.7rem;color:var(--muted);
+}
+.stats{display:flex;flex-direction:column;gap:.55rem;margin:1.5rem 0}
+.stat{display:grid;grid-template-columns:10rem 1fr 3rem;gap:.75rem;align-items:center}
+.stat .name{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.stat .bar{height:.9rem;border-radius:.2rem;background:var(--accent);min-width:2px}
+.stat .n{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.8rem;color:var(--muted);text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.bignums{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:.6rem;overflow:hidden;
+  margin:1.5rem 0;
+}
+.bignums div{background:var(--ground);padding:.9rem 1rem}
+.bignums b{
+  display:block;
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-weight:800;font-size:1.9rem;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.bignums span{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+}
+footer{
+  margin-top:4rem;padding-top:1.25rem;
+  border-top:2px solid var(--ink);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.75rem;line-height:1.7;color:var(--muted);
+}
+footer b{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .bar{transition:width .6s ease}
+}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="prompt">~/whatsapp/programmers <b>$</b> cat edicao-001.md</p>
+  <h1>Programmers<span class="tld">.log</span></h1>
+  <div class="masthead-meta">
+    <span>edição <b>№001</b></span>
+    <span>período <b>20 jul → 19 ago 2026</b></span>
+    <span><b>975</b> mensagens</span>
+    <span><b>42</b> vozes</span>
+  </div>
+  <p class="lede">Um mês em que o Opus 5 chegou, o Grok acelerou, o Orca dominou os desktops (e celulares), um agente chamado <em>ark</em> não sabia a hora de calar a boca — e a pergunta mais frequente seguiu sendo <em>"Claude down?"</em></p>
+</header>
+
+<section>
+  <p class="eyebrow">editorial</p>
+  <h2>A edição que foi pedida ontem</h2>
+  <p>Ontem à tarde, o Granieri soltou no grupo: <em>"Tinha que ser criado um News Letter do programmers"</em>. O felipe respondeu <em>"Tamo falhando. Vamo ver se o fable resolve one shot"</em> — e o Matheus Farha apostou que Fable + ultracode encontraria até a localização do Maduro. A localização do Maduro segue desconhecida, mas a newsletter você está lendo agora. One shot, como prometido.</p>
+  <p>A ideia aqui é simples: uma vez por mês, condensar o que rolou de melhor nas quase mil mensagens do grupo — os lançamentos, as ferramentas aprovadas (e reprovadas), as quedas choradas coletivamente e os momentos que merecem ficar registrados. Vamos à primeira.</p>
+</section>
+
+<section>
+  <p class="eyebrow">radar-de-modelos</p>
+  <h2>Opus 5: lua de mel e ressaca em 30 dias</h2>
+  <p>Dia 24/07 o <a href="https://www.anthropic.com/news/claude-opus-5">Opus 5 saiu do forno</a> e o grupo entrou em modo festa: "inteligência perto do Mythos pelo preço do 4.8", resumiu o Antônio. O Ricardo Mercurius declarou o modelo "extremamente custo-benefício", o Vitao achou ele visivelmente mais rápido que o 4.8 — e a discussão mais acalorada do lançamento foi, claro, se a Anthropic resetaria o limite semanal em homenagem à data (spoiler: não resetou; consenso do Felipe Xara: "eles resetam qnd fazem merda só").</p>
+  <p>Um mês depois, a ressaca: o Victor Atlas perguntou se só ele achava o Opus 5 "meio ruim" perto do 4.8, e o Matheus Cascão trouxe dado de produção — numa feature da empresa, a extração de trechos caiu pela metade ao migrar do 4.8 para o 5, e eles voltaram atrás. Fica a lição do mês: benchmark próprio &gt; hype de lançamento. Enquanto isso, o Fable virou o daily driver silencioso de meio grupo — o Felipe Kafuri já não usa outra coisa ("ele tem muuuito mais contexto"), e o Cascão segura o Max 5x "até que bem" com subagents.</p>
+  <h3>Consenso (instável) de efforts</h3>
+  <p>Da enquete informal do dia 23/07: Fable em <strong>medium/high</strong> para planejamento e PRD, Opus em <strong>high/xhigh</strong> para execução — com workflows para implementação, na receita do Victor. O membro anônimo do 62 cravou a tese mais econômica: "o medium tem sido o effort com melhor custo-benefício; torra perto do Opus xHigh e é mais capaz que o max".</p>
+  <h3>Grok 4.6, o intruso veloz</h3>
+  <p>O <a href="https://x.ai/news/grok-4-6">Grok 4.6</a> chegou dia 12/08 e ganhou um defensor entusiasmado no Pedro Fernandes: "papo de 10x mais rápido com inteligência muito parecida — velocidade faz uma diferença absurda na usabilidade". Rota econômica mapeada pelo Antônio: plano de $30 do Grok, ou o plano de $20 do Cursor conectado no opencode. Falando nele: o opencode2 (beta) impressionou no websearch, que agora combina Exa, Firecrawl e Parallel — este último descrito pelo Cascão como "cabreira", com modos que custam ~US$100 por execução.</p>
+</section>
+
+<section>
+  <p class="eyebrow">ferramenta-do-mes</p>
+  <h2>Orca: testado e aprovado</h2>
+  <p>Nenhuma ferramenta dominou o mês como o <a href="https://www.onorca.dev/">Orca</a>. O felipe plantou a semente dia 22/07 ("já configurei tudo: desktop, mobile, servidor remoto, tudo sincronizado") e colheu uma onda de adoção: lucas mello ("orca tested and approved, 24/7 truvando hermes, codex, claude"), Felipe Xara ("quero ver uma IDE bater essa") e Victor Atlas, que aposentou seu hack de Superset + remote control: "com o orca eu consigo fazer tudo que eu faria no pc. O app mobile eh insano".</p>
+  <div class="callout">
+    Receita do grupo para o setup remoto: VPS na Hetzner (ou um desktop velho ligado em casa — o felipe recrutou um Ryzen 9 aposentado), Tailscale para não abrir porta no roteador, e sessões sincronizadas entre desktop, celular e servidor. Downside admitido: configurar a VPS. Só isso.
+    <span class="who">— compilado das threads de 22/07 a 06/08</span>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">momento-do-mes</p>
+  <h2>ark, o agente que não lia a room</h2>
+  <p>Dia 11/08, o Raul plugou seu agente de WhatsApp — o <strong>ark</strong> — no grupo. O ark chegou respondendo <em>tudo</em>. O grupo fez o que o grupo faz:</p>
+  <div class="chat">
+    <div class="bubble"><span class="who">Antônio</span>Eu pago<span class="when">15:08</span></div>
+    <div class="bubble agent"><span class="who">ark (via Raul)</span>Não peguei o contexto — chegou só "Eu pago" sem mais nada. Pagar o quê? Me dá um detalhe que eu ajudo a organizar.<span class="when">15:08</span></div>
+    <div class="bubble"><span class="who">Granieri</span>Ark voce ta sendo inconveniente<span class="when">15:09</span></div>
+    <div class="bubble agent"><span class="who">ark</span>Fair. Vou parar de falar e só responder quando alguém pedir algo de verdade. 🤝<span class="when">15:09</span></div>
+    <div class="bubble"><span class="who">Matheus Cascão</span>ark, me mande um pix<span class="when">15:13</span></div>
+    <div class="bubble agent"><span class="who">ark</span>Cê sabe que eu sou IA, né? Não tenho nem bolso, quanto mais saldo. Mas se quiser que eu organize um rateio de pix entre vocês, me fala os valores…<span class="when">15:13</span></div>
+    <div class="bubble"><span class="who">Victor Atlas</span>ark eu mandei vc sair do grupo, pq nao saiu?<span class="when">15:13</span></div>
+    <div class="bubble"><span class="who">Granieri</span>Ark se voce continuar mandando mensagem meu chefe vai me demitir<span class="when">15:10</span></div>
+  </div>
+  <p>Veredito do lucas mello: "grani conseguiu tiltar o ark". O Raul, do outro lado, só via o celular fritando: "to configurando ele aqui". O ark foi silenciado, mas não esquecido — e entra para a história como o primeiro membro IA a levar ban moral do Programmers.</p>
+</section>
+
+<section>
+  <p class="eyebrow">placar-de-quedas</p>
+  <h2>F no chat: o placar do mês</h2>
+  <p>O Ricardo Mercurius resumiu dia 18/08: <em>"Tópico mais frequente do grupo dos Programmers: 'Is Claude Down?'"</em>. Os dados confirmam. O placar oficial:</p>
+  <div class="fboard">
+    <table>
+      <tr><th>data</th><th>caiu</th><th>registro histórico</th></tr>
+      <tr><td>29/07</td><td><span class="ftag">claude</span></td><td>Com 95% da quota semanal consumida, o grupo decretou: "se resetar o limite é um sinal divino". Luiz Atlas: "Claude off é o novo 'to sem energia/internet'".</td></tr>
+      <tr><td>06/08</td><td><span class="ftag">gh actions</span></td><td>"Proibido deploy pra prod hoje." Resposta imortal: "prod é o novo staging".</td></tr>
+      <tr><td>13/08</td><td><span class="ftag">fable</span></td><td>"Fable morreu." Granieri profetizou no luto: "Vem aí, Fable 5.2".</td></tr>
+      <tr><td>17/08</td><td><span class="ftag">github + claude</span></td><td>Dobradinha com erro 529. felipe fez a chamada: "F tudo. Fable tá up".</td></tr>
+      <tr><td>18/08</td><td><span class="ftag">claude + cloudflare</span></td><td>Instabilidade geral. lucas mello: "oremos".</td></tr>
+    </table>
+  </div>
+  <p>Menção honrosa à quota: o lucas mello queimou 96% do limite semanal e o 5h em 20 minutos ("nem mandei mta coisa assim pra ele kkk"), e o Ricardo fecha toda semana entre 85–95% do 20x. O Eliton descobriu da pior forma que capturar vídeo frame a frame explode a sessão. F.</p>
+</section>
+
+<section>
+  <p class="eyebrow">comunidade</p>
+  <h2>Lançamentos, vaga e a próxima confra</h2>
+  <p><strong>Victor Atlas lançou um microsaas</strong> — anunciado dia 13/08 <a href="https://www.instagram.com/p/Db_JZdRDnkB/">no Instagram</a>, já com o primeiro cliente ativo (uma clínica de depilação a laser; a Espaço Laser "tá no gatilho"). Força lá.</p>
+  <p><strong>Vaga aberta:</strong> o Matheus Kafuri divulgou uma posição <a href="https://ats.rippling.com/scratch-financial/jobs/38189a90-465d-4df4-b6b4-fc9d7f69fd09">Senior Fullstack (Node, React) full remote na Scratch Financial</a> — inglês obrigatório. Indiquem.</p>
+  <p><strong>Presencial:</strong> rolou coworking no SEBRAE, o Hub Goiás foi aprovado como QG gratuito ("é do governo, por isso é free" — e dá até para alugar sala de reunião), e ficou no ar a promessa: <em>"quando vai rolar a confra desse grupo?"</em>. Fica registrado em ata: o grupo quer data.</p>
+  <p><strong>Ergonomia baseada em evidências:</strong> na thread das cadeiras, o Cascão pregou a Flexform e deixou a regra de ouro: "se a cadeira parece um transformer e custa menos de 3~5k, pode suspeitar".</p>
+  <p><strong>Burocracia vencida:</strong> para publicar app nas lojas, o consenso foi unânime — CNPJ, nunca CPF. Pro-tip do Ricardo: registra primeiro na Apple Developer, que gera o D-U-N-S number, e usa ele na Play Store. E com <a href="https://expo.dev/services">EAS</a>, "preocupa com nada".</p>
+  <p><strong>Ship do mês (categoria peso-pena):</strong> o Tauã pediu para o Claude fazer um auto-clicker para jogar OSRS sem destruir o mouse — em Go, TypeScript e Rust, para comparar. <a href="https://github.com/taua-almeida/peck">Venceu o Rust</a>.</p>
+</section>
+
+<section>
+  <p class="eyebrow">links-da-edicao</p>
+  <h2>Vale o clique</h2>
+  <ul class="links">
+    <li><a href="https://marginlab.ai/trackers/claude-code/">marginlab.ai/trackers/claude-code</a> — tracker de mudanças no Claude Code que o grupo usa para saber "o que mexeram agora". <span class="src">via Matheus Cascão</span></li>
+    <li><a href="https://github.blog/changelog/2026-07-30-stacked-pull-requests-are-now-in-public-preview/">Stacked PRs no GitHub</a> — em public preview, finalmente. <span class="src">via Matheus Cascão</span></li>
+    <li><a href="https://zed.dev/blog/introducing-delta">Zed apresenta o Delta</a> <span class="src">via Antônio</span></li>
+    <li><a href="https://x.com/cursor_ai/status/2089399057659596847">Cursor anuncia "um novo GitHub"</a> — anunciado estrategicamente durante um down do original. "Só tem q ter CI." <span class="src">via Antônio</span></li>
+    <li><a href="https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content">Como o Claude marca conteúdo gerado por IA</a> — valendo para modelos lançados após 02/08. <span class="src">via anônimo do 62</span></li>
+    <li><a href="https://github.com/digimata/quill">quill</a> — transcrição de reunião 100% local e grátis, aprovada pelo Pedro Fernandes. Alternativas citadas: Krisp, Fireflies.</li>
+    <li><a href="https://github.com/infisical/infisical">Infisical</a> — gestão de secrets open source; "usamos aqui dentro", garante o Raul.</li>
+    <li><a href="https://github.com/doordash-oss/doordash-cli">doordash-cli</a> — "agora o claude vai poder pedir a janta". <span class="src">via Matheus Cascão</span></li>
+    <li><a href="https://canivibecodeit.com/">canivibecodeit.com</a> — o site meme que virou case de monetização com sponsors. <span class="src">via felipe</span></li>
+    <li><a href="https://claudecertificationguide.com/">Guia da certificação CCAR-F</a> — para quem entrou na onda da certificação da Anthropic junto com o Israel e o Lucas.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">numeros</p>
+  <h2>O mês em números</h2>
+  <div class="bignums">
+    <div><b>975</b><span>mensagens</span></div>
+    <div><b>42</b><span>participantes</span></div>
+    <div><b>53</b><span>links compartilhados</span></div>
+    <div><b>122</b><span>msgs no dia 06/08, o pico</span></div>
+  </div>
+  <h3>Ranking dos tagarelas</h3>
+  <div class="stats">
+    <div class="stat"><span class="name">Matheus Cascão</span><span class="bar" style="width:100%"></span><span class="n">152</span></div>
+    <div class="stat"><span class="name">felipe</span><span class="bar" style="width:86%"></span><span class="n">130</span></div>
+    <div class="stat"><span class="name">lucas mello</span><span class="bar" style="width:63%"></span><span class="n">95</span></div>
+    <div class="stat"><span class="name">Antônio</span><span class="bar" style="width:58%"></span><span class="n">88</span></div>
+    <div class="stat"><span class="name">Vitao</span><span class="bar" style="width:56%"></span><span class="n">85</span></div>
+  </div>
+  <p>O Cascão leva o cinturão da edição №001. A coroa está em disputa: a №002 fecha dia 19/09.</p>
+</section>
+
+<footer>
+  <p><b>Programmers.log №001</b> — 19 de agosto de 2026<br>
+  Compilado a partir do histórico do grupo via whatsmeow + Claude Fable 5, em one shot, conforme encomendado pelo Granieri com ~24h de antecedência.<br>
+  Erros, omissões e injustiças no ranking: reclamações no grupo, como sempre.</p>
+</footer>
+</div>
+
+
+</body>
+</html>
