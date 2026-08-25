@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Programmers.log — Relatório de Direção</title>
+<style>
+@font-face{font-family:"JBM";src:url("fonts/JBM-Regular.ttf") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"JBM";src:url("fonts/JBM-Medium.ttf") format("truetype");font-weight:500;font-style:normal}
+@font-face{font-family:"JBM";src:url("fonts/JBM-Bold.ttf") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"JBM";src:url("fonts/JBM-ExtraBold.ttf") format("truetype");font-weight:800;font-style:normal}
+@font-face{font-family:"News";src:url("fonts/Newsreader.ttf") format("truetype");font-weight:200 800;font-style:normal}
+@font-face{font-family:"News";src:url("fonts/Newsreader-Italic.ttf") format("truetype");font-weight:200 800;font-style:italic}
+
+:root{
+  --bg:#0A0F14;
+  --surface:#0E151E;
+  --surface2:#121A24;
+  --line:#1C2733;
+  --line2:#2B3846;
+  --ink:#E4ECF3;
+  --body:#B6C4D2;
+  --muted:#8798A8;
+  --dim:#6C7C8D;
+  --green:#55E0A0;
+  --cyan:#63D0F0;
+  --amber:#F5B942;
+  --red:#FF7E80;
+  --violet:#B9A0FF;
+  --mono:"JBM",ui-monospace,Menlo,monospace;
+  --serif:"News",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:0}
+html{background:var(--bg)}
+body{
+  background:var(--bg);color:var(--body);
+  font-family:var(--serif);
+  font-size:10.9pt;line-height:1.55;
+  font-variant-numeric:tabular-nums;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  counter-reset:pg;
+}
+
+/* ============ page shell: editor gutter + main column ============ */
+.page{
+  width:210mm;height:297mm;
+  padding:13mm 14mm 11mm;
+  display:grid;
+  grid-template-columns:24mm 1fr;
+  column-gap:10mm;
+  page-break-after:always;
+  position:relative;overflow:hidden;
+  counter-increment:pg;
+}
+.page:last-child{page-break-after:auto}
+
+.rail{display:flex;flex-direction:column;align-items:flex-start;
+  border-right:1px solid var(--line);padding-right:6mm;height:100%}
+.rail .num{font-family:var(--mono);font-weight:800;font-size:15pt;
+  color:var(--line2);letter-spacing:-.04em;line-height:1}
+.rail .num::after{content:counter(pg,decimal-leading-zero)}
+.rail .rule{width:9mm;height:1px;background:var(--line2);margin:3.5mm 0 4mm}
+.rail .spine{
+  writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;
+  font-family:var(--mono);font-weight:500;font-size:7pt;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--dim);
+  margin-bottom:auto;
+}
+.rail .mark{font-family:var(--mono);font-size:6.4pt;letter-spacing:.16em;
+  color:var(--line2);text-transform:uppercase;margin-top:auto}
+
+.main{display:flex;flex-direction:column;min-width:0}
+.tail{margin-top:auto;padding-top:5mm;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:6.6pt;letter-spacing:.12em;
+  color:var(--dim);text-transform:uppercase;
+  display:flex;justify-content:space-between}
+.push{flex:1}
+
+/* ============ type ============ */
+h2{font-family:var(--mono);font-weight:800;font-size:17.5pt;letter-spacing:-.038em;
+   line-height:1.12;color:var(--ink);margin-bottom:4mm}
+h3{font-family:var(--mono);font-weight:700;font-size:8.8pt;letter-spacing:.02em;
+   color:var(--green);margin:7mm 0 2.5mm}
+h3:first-child{margin-top:0}
+p{margin-bottom:3mm}
+.prose{max-width:122mm}
+.lead{font-size:12.2pt;line-height:1.5;color:var(--muted);font-weight:300}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic;color:var(--amber)}
+.mono{font-family:var(--mono);font-size:.88em;letter-spacing:-.01em}
+.rule{height:1px;background:var(--line);margin:6mm 0}
+.small{font-size:9.6pt;color:var(--muted)}
+
+/* ============ cover ============ */
+.cover{grid-template-columns:1fr;padding:14mm 14mm 11mm}
+.cover .main{justify-content:flex-start}
+.toclist{color:var(--dim);white-space:pre;margin:6mm 0 6mm}
+.toclist .n{color:var(--cyan)}
+.topline{font-family:var(--mono);font-size:6.6pt;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--line);padding-bottom:3.5mm}
+.win{border:1px solid var(--line2);background:var(--surface);overflow:hidden}
+.win .bar{display:flex;align-items:center;gap:1.7mm;padding:2.6mm 3.5mm;
+  background:var(--surface2);border-bottom:1px solid var(--line2);
+  font-family:var(--mono);font-size:6.8pt;color:var(--dim);letter-spacing:.06em}
+.win .bar i{width:2.3mm;height:2.3mm;border-radius:50%;display:block}
+.win .bar .t{margin-left:2.5mm}
+.win .body{padding:7mm 7mm 8mm;font-family:var(--mono);font-size:8pt;line-height:1.7}
+.win .body .ln{white-space:pre}
+.pr{color:var(--green)}
+.pr .u{color:var(--violet)}
+.caret{display:inline-block;width:1.7mm;height:3.1mm;background:var(--green);
+  vertical-align:-.4mm;margin-left:.8mm}
+.ascii{font-family:var(--mono);font-weight:700;white-space:pre;color:var(--green);
+  font-size:6.9pt;line-height:1.1;letter-spacing:0;margin:6mm 0 2mm}
+.brand{font-size:13pt;color:var(--ink);font-weight:800;letter-spacing:-.03em;
+  margin-bottom:7mm}
+.cm{color:var(--muted);white-space:pre}
+.cm .h{color:var(--dim)}
+.meta{display:flex;border:1px solid var(--line);font-family:var(--mono)}
+.meta div{flex:1;padding:3.4mm 4mm;border-right:1px solid var(--line)}
+.meta div:last-child{border-right:none}
+.meta b{display:block;color:var(--dim);font-weight:400;letter-spacing:.16em;
+  text-transform:uppercase;font-size:6.2pt;margin-bottom:1.4mm}
+.meta span{color:var(--ink);font-size:7.6pt}
+
+/* ============ code / tree ============ */
+.code{
+  font-family:var(--mono);font-size:7.85pt;line-height:1.62;
+  background:var(--surface);border:1px solid var(--line);
+  padding:4mm 4.5mm;white-space:pre;overflow:hidden;color:var(--muted);
+}
+.code.tree{font-size:8.05pt;line-height:1.17;padding:5mm}
+.code .c{color:var(--dim)}
+.code .k{color:var(--violet)}
+.code .s{color:var(--green)}
+.code .f{color:var(--ink)}
+.code .d{color:var(--cyan)}
+.code .a{color:var(--amber)}
+
+/* ============ log rows ============ */
+.log{border-top:1px solid var(--line)}
+.log .r{display:flex;gap:6mm;padding:2.7mm 0;border-bottom:1px solid var(--line);
+  align-items:baseline}
+.log .r .t{font-family:var(--mono);font-weight:700;font-size:8.1pt;color:var(--green);
+  width:44mm;flex-shrink:0;letter-spacing:-.01em}
+.log .r .d{font-size:10.1pt;color:var(--muted);line-height:1.42}
+.log .r .d b{color:var(--ink);font-weight:600}
+
+/* ============ spec rows ============ */
+.rows{border-top:1px solid var(--line)}
+.rows .r{display:flex;gap:6mm;padding:3.1mm 0;border-bottom:1px solid var(--line)}
+.rows .r .k{font-family:var(--mono);font-size:6.8pt;letter-spacing:.14em;
+  color:var(--dim);text-transform:uppercase;width:26mm;flex-shrink:0;padding-top:1.3mm}
+.rows .r .v{font-size:10.3pt;color:var(--muted);line-height:1.45}
+.rows .r .v b{color:var(--ink);font-weight:600}
+
+/* ============ note ============ */
+.note{border:1px solid var(--line2);padding:4.8mm 5mm 4.2mm;position:relative;
+  margin-top:5mm;font-size:10.2pt;color:var(--muted);line-height:1.47}
+.note .lbl{position:absolute;top:-1.6mm;left:4mm;background:var(--bg);
+  padding:0 2mm;font-family:var(--mono);font-size:6.4pt;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--amber)}
+.note.risk{border-color:#4A2426}
+.note.risk .lbl{color:var(--red)}
+.note.good{border-color:#1E4237}
+.note.good .lbl{color:var(--green)}
+.note b{color:var(--ink);font-weight:600}
+
+/* ============ quotes ============ */
+.q{font-family:var(--mono);font-size:8.05pt;line-height:1.6;
+  border-left:1px solid var(--line2);padding:.6mm 0 .6mm 4mm;margin-bottom:2.8mm;
+  color:var(--body)}
+.q .w{color:var(--green)}
+.q .g{color:var(--dim)}
+
+/* ============ milestones ============ */
+.ms{border-top:1px solid var(--line)}
+.ms .m{padding:3.6mm 0;border-bottom:1px solid var(--line)}
+.ms .h{display:flex;align-items:baseline;gap:3mm;font-family:var(--mono);
+  font-size:8.8pt;margin-bottom:1.9mm}
+.ms .h .bx{color:var(--green);font-weight:700}
+.ms .h .bx.todo{color:var(--line2)}
+.ms .h .nm{color:var(--ink);font-weight:700;flex:1;letter-spacing:-.02em}
+.ms .h .wn{color:var(--dim);font-size:6.6pt;letter-spacing:.14em}
+.ms .m p{font-size:10.1pt;color:var(--muted);line-height:1.44;margin:0 0 1.7mm 0;
+  max-width:126mm}
+.ms .m p b{color:var(--ink);font-weight:600}
+.ms .ex{font-family:var(--mono);font-size:7.1pt;color:var(--green);letter-spacing:-.005em}
+
+/* ============ lists ============ */
+ul{list-style:none}
+li{position:relative;padding-left:6mm;margin-bottom:2.3mm;color:var(--muted);
+  font-size:10.3pt;line-height:1.43;max-width:126mm}
+li::before{content:"";position:absolute;left:0;top:2.4mm;
+  width:3mm;height:1px;background:var(--green)}
+li b{color:var(--ink);font-weight:600}
+
+ol.q7{list-style:none;counter-reset:qq}
+ol.q7 > li{counter-increment:qq;padding-left:10mm;margin-bottom:4.2mm;
+  font-size:10.4pt;max-width:none}
+ol.q7 > li::before{content:"Q" counter(qq);position:absolute;left:0;top:0;
+  width:auto;height:auto;background:none;color:var(--violet);
+  font-family:var(--mono);font-weight:700;font-size:7.8pt;letter-spacing:-.02em}
+.def{display:block;font-family:var(--mono);font-size:7.4pt;color:var(--green);
+  margin-top:1.5mm;letter-spacing:-.01em}
+
+/* ============ diff ============ */
+.diff{font-family:var(--mono);font-size:7.85pt;line-height:1.66;
+  background:var(--surface);border:1px solid var(--line);padding:4mm 4.5mm;white-space:pre}
+.diff .p{color:var(--green)}
+.diff .m{color:var(--red)}
+.diff .a{color:var(--violet)}
+.diff .c{color:var(--dim)}
+
+/* ============ sources ============ */
+.src{display:grid;grid-template-columns:1fr 1fr;gap:4.8mm 7mm}
+.src .b .h{font-family:var(--mono);font-weight:700;font-size:7.2pt;color:var(--ink);
+  letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px solid var(--line2);padding-bottom:1.6mm;margin-bottom:2.3mm;
+  display:flex;justify-content:space-between}
+.src .b .h .p{font-weight:400;color:var(--green);letter-spacing:.06em}
+.src .b .h .p.p1{color:var(--amber)}
+.src .b .h .p.p2{color:var(--dim)}
+.src .b p{font-size:9.05pt;line-height:1.43;color:var(--muted);margin:0}
+.src .b p b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 01 · CAPA ═══════════ -->
+<section class="page cover">
+  <div class="main">
+    <div class="topline"><span>relatório de direção</span><span>rascunho v0.1</span></div>
+
+    <div class="win" style="margin-top:13mm">
+      <div class="bar">
+        <i style="background:#FF7E80"></i><i style="background:#F5B942"></i><i style="background:#55E0A0"></i>
+        <span class="t">~/projects/programmers-log — zsh</span>
+      </div>
+      <div class="body">
+        <div class="ln"><span class="pr"><span class="u">programmers</span>@grupo <span style="color:#63D0F0">~/log</span> $</span> ./relatorio --direcao --draft</div>
+        <div class="ascii">██████╗ ██████╗  ██████╗  ██████╗ ██████╗  █████╗ ███╗   ███╗███╗   ███╗███████╗██████╗ ███████╗
+██╔══██╗██╔══██╗██╔═══██╗██╔════╝ ██╔══██╗██╔══██╗████╗ ████║████╗ ████║██╔════╝██╔══██╗██╔════╝
+██████╔╝██████╔╝██║   ██║██║  ███╗██████╔╝███████║██╔████╔██║██╔████╔██║█████╗  ██████╔╝███████╗
+██╔═══╝ ██╔══██╗██║   ██║██║   ██║██╔══██╗██╔══██║██║╚██╔╝██║██║╚██╔╝██║██╔══╝  ██╔══██╗╚════██║
+██║     ██║  ██║╚██████╔╝╚██████╔╝██║  ██║██║  ██║██║ ╚═╝ ██║██║ ╚═╝ ██║███████╗██║  ██║███████║
+╚═╝     ╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝</div>
+        <div class="brand">.log</div>
+        <div class="cm"><span class="h">//</span> o que o grupo já é, o que dá pra construir com isso,
+<span class="h">//</span> e as sete decisões que só vocês podem tomar.</div>
+        <div class="toclist">  quem somos ..................... <span class="n">p.03</span>
+  a escada até a receita ......... <span class="n">p.05</span>
+  milestones, M0 até M4 .......... <span class="n">p.07</span>
+  de onde sai a pauta ............ <span class="n">p.09</span>
+  privacidade, a parte chata ..... <span class="n">p.10</span>
+  <span style="color:#F5B942">decisões abertas ...............</span> <span class="n">p.11</span></div>
+        <div class="ln"><span class="pr">$</span> <span style="color:#8798A8">aguardando review dos programmers</span><span class="caret"></span></div>
+      </div>
+    </div>
+
+    <div class="meta" style="margin-top:11mm">
+      <div><b>documento</b><span>v0.1 · rascunho</span></div>
+      <div><b>data</b><span>25 ago 2026</span></div>
+      <div><b>status</b><span style="color:#F5B942">aberto pra briga</span></div>
+      <div><b>repo</b><span>occult/programmers-log</span></div>
+    </div>
+
+    <div class="push"></div>
+
+    <p style="font-size:16pt;line-height:1.35;color:var(--muted);max-width:132mm;
+       font-weight:300;margin-bottom:9mm">
+      A newsletter é a porta.<br>
+      O produto é a <span style="color:var(--ink);font-weight:500">autoridade que o grupo já tem</span>
+      e ainda não usou pra nada.
+    </p>
+
+    <div class="tail">
+      <span>escrito a partir do histórico recente do grupo</span><span>programmers.log</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 02 · TL;DR ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">tldr</div>
+    <div class="mark">readme</div>
+  </div>
+  <div class="main">
+    <h2>Por que este documento existe</h2>
+    <p class="lead prose">O grupo virou, sem querer, uma fonte de curadoria melhor que a maioria das newsletters pagas de IA. O Granieri falou isso em voz alta, o Ricardo propôs virar produto, o felipe subiu o repo e a 001 saiu. Falta responder: <em>produto de quê, pra quem, e o que precisa existir antes da gente prometer alguma coisa.</em></p>
+
+    <div class="rule"></div>
+
+    <div class="rows">
+      <div class="r"><div class="k">o que é isto</div><div class="v">Um <b>relatório de direção</b>, não um plano fechado. Escrito a partir da leitura do histórico recente do grupo.</div></div>
+      <div class="r"><div class="k">a tese</div><div class="v">Newsletter é a porta de entrada, não o produto. O produto é <b>autoridade coletiva</b> — e ela vira receita em educação, consultoria e institucional.</div></div>
+      <div class="r"><div class="k">a aposta</div><div class="v">Ninguém no Brasil publica <b>relato de uso real de agente em produção</b>, semanal, com nome de quem testou. Publicam hype traduzido.</div></div>
+      <div class="r"><div class="k">o risco</div><div class="v">Publicar falas de um grupo privado sem política de consentimento. Isso estoura antes da edição 005 se a gente não resolver agora.</div></div>
+      <div class="r"><div class="k">o pedido</div><div class="v">Sete decisões abertas na <b>penúltima página</b>. Responde no grupo ou abre issue. Sem resposta, vale o default e a gente segue.</div></div>
+    </div>
+
+    <h3>mapa do documento</h3>
+    <div class="code"><span class="d">p.03</span>  <span class="f">quem somos</span>                 <span class="c">retrato do grupo, sem enfeite</span>
+<span class="d">p.04</span>  <span class="f">do que a gente fala</span>        <span class="c">o que se repete = as rubricas</span>
+<span class="d">p.05</span>  <span class="f">o que estamos construindo</span>  <span class="c">a escada até a receita</span>
+<span class="d">p.06</span>  <span class="f">estrutura de docs</span>          <span class="c">o que vira arquivo no repo</span>
+<span class="d">p.07</span>  <span class="f">milestones</span>                 <span class="c">M0 até M4, com critério de saída</span>
+<span class="d">p.08</span>  <span class="f">o que precisa ser feito</span>    <span class="c">landing, arquivo, pipeline, marca</span>
+<span class="d">p.09</span>  <span class="f">fontes</span>                     <span class="c">de onde sai a pauta</span>
+<span class="d">p.10</span>  <span class="f">privacidade</span>                <span class="c">a parte chata que ninguém quer ler</span>
+<span class="d">p.11</span>  <span class="a">decisões abertas</span>           <span class="a">&lt;-- é aqui que preciso de vocês</span></div>
+
+    <div class="push"></div>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 03 · QUEM SOMOS ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">quem somos</div>
+    <div class="mark">00-visao</div>
+  </div>
+  <div class="main">
+    <h2>Quem somos</h2>
+    <p class="lead prose">Antes de decidir o que publicar, vale escrever o que o grupo já é. Nada aqui é aspiracional — é só o que aparece nas conversas.</p>
+
+    <div style="height:4mm"></div>
+
+    <div class="rows">
+      <div class="r"><div class="k">senioridade</div><div class="v">Grupo de <b>sênior e staff</b>. As perguntas são de arquitetura, custo e orquestração, não de sintaxe. Ninguém pergunta como se escreve um for.</div></div>
+      <div class="r"><div class="k">vínculo</div><div class="v">Maioria <b>PJ</b> — freela, consultoria, micro-SaaS próprio. Tem CLT em produto e gente trabalhando pra fora. Conversa sobre contrato, imposto e cliente é rotina.</div></div>
+      <div class="r"><div class="k">geografia</div><div class="v">Núcleo forte em <b>Goiânia</b> — Hub Goiás, coworking no SEBRAE, UFG aparece direto — com gente espalhada pelo Brasil e fora.</div></div>
+      <div class="r"><div class="k">ferramenta</div><div class="v"><b>Claude Code é a ferramenta central</b>, Max 5x é o plano mediano. Codex e GPT como segundo motor, Grok e Kimi como alternativa, opencode como harness.</div></div>
+      <div class="r"><div class="k">cultura</div><div class="v">Ceticismo com benchmark de marketing. A regra tácita é <b>testa e reporta</b>: quem afirma, mostra o resultado. Quem repete tweet leva "bait".</div></div>
+      <div class="r"><div class="k">pendência</div><div class="v">A <b>confra presencial</b>. Todo mês alguém propõe, todo mês não marca. É a dívida técnica social do grupo.</div></div>
+    </div>
+
+    <h3>o leitor que a gente já tem</h3>
+    <p class="prose">Ele não quer "5 prompts que vão mudar sua vida". Quer saber se o modelo novo aguenta a codebase dele, quanto isso queima do limite semanal, e se alguém já apanhou nisso antes. Público pequeno, difícil de impressionar e <strong>caro de adquirir por anúncio</strong> — mas que o grupo já tem de graça.</p>
+
+    <div class="rows" style="margin-top:4mm">
+      <div class="r"><div class="k">ele lê se</div><div class="v">Tiver número real de custo, nome de quem testou, e a versão exata que quebrou.</div></div>
+      <div class="r"><div class="k">ele fecha se</div><div class="v">Vir manchete traduzida, promessa de produtividade ou qualquer coisa com "revolucionário".</div></div>
+    </div>
+
+    <div class="note good">
+      <span class="lbl">vantagem injusta</span>
+      A maior parte do conteúdo de IA em português é tradução de thread gringa. O grupo produz a coisa que ninguém tem: <b>relato de uso real, com dor, custo e resultado</b>, de gente que roda isso em cliente pagante. Isso não se copia com prompt.
+    </div>
+
+    <div class="push"></div>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 04 · RUBRICAS ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">rubricas</div>
+    <div class="mark">02-editorial</div>
+  </div>
+  <div class="main">
+    <h2>Do que a gente fala</h2>
+    <p class="lead prose">Nove assuntos se repetem sozinhos. Não precisa inventar seção nenhuma — a newsletter já tem sumário, o grupo só não tinha percebido.</p>
+
+    <div style="height:4mm"></div>
+
+    <div class="log">
+      <div class="r"><div class="t">radar de modelos</div><div class="d">Fable, Opus, GPT Sol, Grok, Kimi — sempre com desconfiança de benchmark e teste próprio por cima.</div></div>
+      <div class="r"><div class="t">economia de token</div><div class="d">Janela de 5h, limite semanal, <b>ccusage</b>, multi-conta, quanto custa de verdade rodar agente o dia todo.</div></div>
+      <div class="r"><div class="t">harness &amp; workflow</div><div class="d">Effort por etapa, plan contra execução, <b>/review</b>, <b>/simplify</b>, subagents, orquestrador mais executor.</div></div>
+      <div class="r"><div class="t">orquestradores</div><div class="d">Orca, Maestri, cmux, superset, Cursor Cloud. Quem testou, o que quebrou, o que ficou.</div></div>
+      <div class="r"><div class="t">is claude down?</div><div class="d">O tema-âncora do grupo. Placar de quedas — Claude, GitHub Actions, Cloudflare. Seção obrigatória.</div></div>
+      <div class="r"><div class="t">infra &amp; custo</div><div class="d">Hetzner subindo preço, free tier encolhendo, homelab, Tailscale, VPS, self-host.</div></div>
+      <div class="r"><div class="t">vida de PJ</div><div class="d">Imposto, CNAE, precificação, contrato, vaga, cliente. O lado que newsletter técnica ignora.</div></div>
+      <div class="r"><div class="t">setup</div><div class="d">Monitor, cadeira, cache do mac, teclado. Assunto que ninguém admite que lê e todo mundo lê.</div></div>
+      <div class="r"><div class="t">encontro</div><div class="d">Coworking, Hub Goiás, confra. A parte offline — e a que mais gera vínculo.</div></div>
+    </div>
+
+    <h3>o tom também já está definido</h3>
+    <div class="q"><span class="w">ricardo</span> <span class="g">›</span> Tópico mais frequente do grupo dos Programmers: <span style="color:#F5B942">Is Claude Down?</span></div>
+    <div class="q"><span class="w">cascão</span> <span class="g">›</span> Sou meio pé atrás com esses benchmarks</div>
+    <div class="q"><span class="w">tainan</span> <span class="g">›</span> prod é o novo staging</div>
+
+    <p class="prose" style="margin-top:3.5mm">Essa é a voz da publicação: seca, técnica, irônica, sem cerimônia e sem venda. Se a newsletter soar como post de LinkedIn, o próprio grupo desassina.</p>
+
+    <div class="push"></div>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 05 · A ESCADA ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">a tese</div>
+    <div class="mark">00-visao</div>
+  </div>
+  <div class="main">
+    <h2>O que estamos construindo</h2>
+
+    <div class="q"><span class="w">granieri</span> <span class="g">›</span> Tinha que ser criado um News Letter do programmers</div>
+    <div class="q"><span class="w">ricardo</span> <span class="g">›</span> Bora transformar o grupo dos programmers em um produto? Newsletter blog · Curso de como usar Claude · Comunidade</div>
+    <div class="q"><span class="w">felipe</span> <span class="g">›</span> Semanal é melhor também</div>
+
+    <p class="lead prose" style="margin-top:5mm">A newsletter não é o produto. É o degrau mais barato de uma escada onde cada degrau financia o próximo. O erro clássico é pular pro topo e vender curso antes de ter audiência.</p>
+
+    <div style="height:2mm"></div>
+
+    <div class="code"><span class="c">// cada degrau só abre depois que o anterior se sustenta</span>
+
+  <span class="s">[4]</span> <span class="f">INSTITUCIONAL</span>  patrocínio · squad · Sebrae / Gov. de Goiás
+      <span class="c">^</span>              <span class="c">receita recorrente, marca coletiva</span>
+  <span class="s">[3]</span> <span class="f">EDUCAÇÃO</span>       curso "Claude Code na prática" · workshop
+      <span class="c">^</span>              <span class="c">primeiro dinheiro real, turma pequena</span>
+  <span class="s">[2]</span> <span class="f">COMUNIDADE</span>     grupo aberto · encontro presencial
+      <span class="c">^</span>              <span class="c">vínculo, e mata a confra que nunca sai</span>
+  <span class="s">[1]</span> <span class="f">NEWSLETTER</span>     semanal · pública · arquivo no site
+      <span class="c">^</span>              <span class="c">custo quase zero, gera autoridade</span>
+  <span class="s">[0]</span> <span class="f">O GRUPO</span>        <span class="a">já existe, já funciona, é o ativo</span></div>
+
+    <div style="height:5mm"></div>
+    <div class="rows">
+      <div class="r"><div class="k">o que somos</div><div class="v">Registro semanal de <b>uso real</b> de agentes de código, escrito por quem paga a conta. Curadoria com opinião e com nome. Português direto, sem tradução de thread. Erro publicado também — inclusive os nossos.</div></div>
+      <div class="r"><div class="k">o que não somos</div><div class="v">Agregador de notícia de IA. Curso de vibe coding pra iniciante. Vitrine de freela. Canal de hype de lançamento. Grupo de vaga.</div></div>
+    </div>
+
+    <div class="note">
+      <span class="lbl">decisão escondida aqui</span>
+      Os degraus <b>3 e 4 dependem de uma pessoa jurídica</b> e de acordo sobre quem recebe o quê. Enquanto for só newsletter, ninguém precisa combinar nada. No dia que vender curso ou fechar patrocínio, precisa. Melhor conversar isso frio, agora, do que quente, depois do primeiro boleto.
+    </div>
+
+    <div class="push"></div>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 06 · DOCS ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">estrutura</div>
+    <div class="mark">repo</div>
+  </div>
+  <div class="main">
+    <h2>O que vira arquivo no repo</h2>
+    <p class="lead prose">Tudo o que está neste PDF vira markdown versionado em <span class="mono" style="color:#63D0F0">docs/</span>, pra qualquer um discordar por PR em vez de discordar por áudio às 23h.</p>
+
+    <div style="height:3mm"></div>
+
+    <div class="code tree"><span class="d">docs/</span>
+├── <span class="f">README.md</span>                      <span class="c"># índice navegável</span>
+│
+├── <span class="d">00-visao/</span>
+│   ├── <span class="f">quem-somos.md</span>                <span class="c"># retrato do grupo</span>
+│   ├── <span class="f">manifesto.md</span>                 <span class="c"># princípios: testa e reporta</span>
+│   ├── <span class="f">o-que-estamos-construindo.md</span> <span class="c"># a escada</span>
+│   └── <span class="f">posicionamento.md</span>            <span class="c"># público, promessa, tom</span>
+│
+├── <span class="d">01-produto/</span>
+│   ├── <span class="f">newsletter.md</span>                <span class="c"># cadência, seções, canal</span>
+│   ├── <span class="f">landing-page.md</span>              <span class="c"># spec + copy seção a seção</span>
+│   ├── <span class="f">site-arquivo.md</span>              <span class="c"># edições públicas, SEO</span>
+│   ├── <span class="f">comunidade.md</span>                <span class="c"># onboarding, regras</span>
+│   ├── <span class="f">educacao.md</span>                  <span class="c"># curso + workshop</span>
+│   └── <span class="f">servicos.md</span>                  <span class="c"># consultoria, squad, gov</span>
+│
+├── <span class="d">02-editorial/</span>
+│   ├── <span class="f">linha-editorial.md</span>           <span class="c"># o que entra e o que não</span>
+│   ├── <span class="a">politica-de-privacidade.md</span>   <span class="a"># crítico, ver p.10</span>
+│   ├── <span class="f">guia-de-estilo.md</span>            <span class="c"># PT-BR, gíria, emoji</span>
+│   ├── <span class="f">template-edicao.md</span>           <span class="c"># esqueleto da 002</span>
+│   └── <span class="f">processo-de-producao.md</span>      <span class="c"># coleta, curadoria, revisão</span>
+│
+├── <span class="d">03-fontes/</span>
+│   ├── <span class="f">fontes-de-noticias.md</span>        <span class="c"># labs, imprensa, analistas</span>
+│   ├── <span class="f">fontes-brasil.md</span>             <span class="c"># ecossistema BR</span>
+│   ├── <span class="f">fontes-captacao.md</span>           <span class="c"># VC + editais e fomento</span>
+│   └── <span class="f">monitoramento.md</span>             <span class="c"># RSS, listas do X, cron</span>
+│
+├── <span class="d">04-roadmap/</span>
+│   ├── <span class="f">milestones.md</span>                <span class="c"># M0 até M4</span>
+│   ├── <span class="f">backlog.md</span>                   <span class="c"># vira issue direto</span>
+│   └── <span class="f">metricas.md</span>                  <span class="c"># o que medir</span>
+│
+└── <span class="d">05-operacao/</span>
+    ├── <span class="f">papeis.md</span>                    <span class="c"># editor da semana, curador</span>
+    ├── <span class="f">contribuindo.md</span>              <span class="c"># como sugerir pauta</span>
+    └── <span class="f">stack-tecnica.md</span>             <span class="c"># coletor, host, ESP, custo</span></div>
+
+    <div class="note good">
+      <span class="lbl">por que no repo e não no notion</span>
+      Porque o grupo já vive de PR e issue: doc que mora onde o time trabalha é doc que é lida. E porque o repo público <b>faz parte da prova social</b> — mostra que a publicação é feita a sério.
+    </div>
+
+    <h3>ordem de escrita</h3>
+    <div class="rows">
+      <div class="r"><div class="k">primeiro</div><div class="v"><span class="mono">politica-de-privacidade</span> · <span class="mono">newsletter</span> · <span class="mono">template-edicao</span> — é o que destrava a edição 002 sem depender de mais nada.</div></div>
+      <div class="r"><div class="k">depois</div><div class="v"><span class="mono">landing-page</span> · <span class="mono">milestones</span> · <span class="mono">papeis</span> — o que precisa estar escrito pra mais gente conseguir ajudar.</div></div>
+      <div class="r"><div class="k">por último</div><div class="v"><span class="mono">educacao</span> · <span class="mono">servicos</span> · <span class="mono">03-fontes/*</span> — importante, mas só vira decisão real depois do M2.</div></div>
+    </div>
+
+    <div class="push"></div>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 07 · MILESTONES ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">milestones</div>
+    <div class="mark">04-roadmap</div>
+  </div>
+  <div class="main">
+    <h2>Milestones</h2>
+    <p class="lead prose">Cada milestone tem <em>critério de saída</em>. Sem o critério cumprido, não abre o próximo — é o que evita vender curso pra uma audiência que ainda não existe.</p>
+
+    <div style="height:4mm"></div>
+
+    <div class="ms">
+      <div class="m">
+        <div class="h"><span class="bx">[x]</span><span class="nm">M0 · prova de que funciona</span><span class="wn">feito</span></div>
+        <p>Repo público, coletor em Go com whatsmeow, edição 001 publicada em HTML e em texto pronto pro grupo.</p>
+        <span class="ex">saída: existe uma edição que as pessoas leram até o fim</span>
+      </div>
+      <div class="m">
+        <div class="h"><span class="bx todo">[ ]</span><span class="nm">M1 · newsletter pública</span><span class="wn">~4 semanas</span></div>
+        <p>Domínio, landing e ferramenta de e-mail. Arquivo web das edições. <b>Edições 002 a 005, semanais, sem falhar uma.</b> Política de privacidade aprovada pelo grupo. Base inicial são os próprios membros.</p>
+        <span class="ex">saída: 4 edições seguidas no prazo + link público pra mandar pra gente de fora</span>
+      </div>
+      <div class="m">
+        <div class="h"><span class="bx todo">[ ]</span><span class="nm">M2 · audiência</span><span class="wn">~3 meses</span></div>
+        <p>Rubricas fixas estabilizadas, presença no Instagram e LinkedIn, <b>três ou mais pessoas contribuindo de forma recorrente</b> — não só o Ricardo e o felipe — e pipeline de produção semi-automatizado.</p>
+        <span class="ex">saída: audiência fora do grupo maior que a audiência dentro dele</span>
+      </div>
+      <div class="m">
+        <div class="h"><span class="bx todo">[ ]</span><span class="nm">M3 · educação</span><span class="wn">~6 meses</span></div>
+        <p>Curso <b>"Claude Code na prática"</b> com ementa tirada das dores reais do chat: harness, effort por etapa, custo, orquestração, review. Workshop presencial no Hub Goiás ou SEBRAE — que de quebra <b>resolve a confra que nunca acontece</b>.</p>
+        <span class="ex">saída: primeira turma paga concluída, com depoimento</span>
+      </div>
+      <div class="m">
+        <div class="h"><span class="bx todo">[ ]</span><span class="nm">M4 · institucional</span><span class="wn">~12 meses</span></div>
+        <p>Patrocínio na newsletter, consultoria e squad para empresa que quer adotar agente de código, conversa com Sebrae e Governo de Goiás. Evento próprio.</p>
+        <span class="ex">saída: receita recorrente que não depende de ninguém trabalhar de graça</span>
+      </div>
+    </div>
+
+    <div class="note risk">
+      <span class="lbl">o jeito mais provável disso morrer</span>
+      Não é falta de audiência. É <b>a edição 003 atrasar</b> porque todo mundo tinha entrega de cliente naquela semana. Cadência semanal só sobrevive com editor-da-semana escalado com antecedência e um template que faz a edição sair em uma hora, não em uma tarde.
+    </div>
+
+    <div class="push"></div>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 08 · BUILD ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">build list</div>
+    <div class="mark">01-produto</div>
+  </div>
+  <div class="main">
+    <h2>O que precisa ser construído</h2>
+
+    <h3>landing page — o item mais urgente</h3>
+    <p class="prose">Sem ela a newsletter só existe dentro do grupo, e não tem pra onde mandar quem se interessar. Spec curta, uma página só:</p>
+
+    <div class="code"><span class="c">// seções, na ordem</span>
+<span class="k">hero</span>       <span class="s">"O que devs sênior brasileiros descobriram sobre</span>
+            <span class="s"> agentes de código nesta semana."</span> + campo de e-mail
+<span class="k">prova</span>      <span class="c">3 linhas reais da última edição, não depoimento genérico</span>
+<span class="k">rubricas</span>   <span class="c">as 9 seções: mostra que tem método, não improviso</span>
+<span class="k">arquivo</span>    <span class="c">todas as edições, link permanente, lê sem assinar</span>
+<span class="k">quem</span>       <span class="c">"escrita por devs que rodam isso em cliente pagante"</span>
+<span class="k">rodapé</span>     <span class="c">repo no GitHub + política de privacidade</span>
+
+<span class="c">// stack sugerida: barata e sem manutenção</span>
+<span class="d">host</span>   Cloudflare Pages     <span class="c">grátis, mesmo lugar do arquivo</span>
+<span class="d">email</span>  ESP com free tier    <span class="c">Buttondown · Kit · Resend</span>
+<span class="d">build</span>  HTML estático        <span class="c">o 001.html já tem o design pronto</span></div>
+
+    <div style="height:5mm"></div>
+    <div class="rows">
+      <div class="r"><div class="k">arquivo web</div><div class="v">Cada edição com URL permanente. É o que faz o Google mandar gente e o que deixa você mandar link no WhatsApp sem anexar PDF.</div></div>
+      <div class="r"><div class="k">pipeline</div><div class="v">Coleta <span class="mono">→</span> curadoria humana <span class="mono">→</span> redação <span class="mono">→</span> <b>revisão humana obrigatória</b> <span class="mono">→</span> publicação. O gargalo real não é escrever, é revisar.</div></div>
+      <div class="r"><div class="k">identidade</div><div class="v">Nome, domínio, paleta, favicon. Boa parte já existe no <span class="mono">001.html</span>. Falta consolidar num arquivo só.</div></div>
+      <div class="r"><div class="k">papéis</div><div class="v">Editor da semana, curador de fontes, dono do coletor, social. Nome com dono e escala publicada. Sem isso, vira trabalho do Ricardo.</div></div>
+    </div>
+
+    <div class="note">
+      <span class="lbl">resolver antes de imprimir em qualquer lugar</span>
+      <span class="mono">.log</span> <b>não é um TLD</b> — <span class="mono">programmers.log</span> não existe como domínio comprável. Candidatos: <span class="mono">programmerslog.dev</span>, <span class="mono">programmerslog.com.br</span>, <span class="mono">plog.dev</span>.
+    </div>
+
+    <div class="push"></div>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 09 · FONTES ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">fontes</div>
+    <div class="mark">03-fontes</div>
+  </div>
+  <div class="main">
+    <h2>De onde sai a pauta</h2>
+    <p class="lead prose">O grupo é a fonte principal. Isto é o complemento: o que o editor da semana varre antes de fechar a edição, pra não deixar passar nada grande.</p>
+    <p class="small" style="margin-bottom:5mm"><span class="mono" style="color:#55E0A0">P0</span> lê toda semana &nbsp;·&nbsp; <span class="mono" style="color:#F5B942">P1</span> varre &nbsp;·&nbsp; <span class="mono" style="color:#6C7C8D">P2</span> quando o assunto pedir</p>
+
+    <div class="src">
+      <div class="b">
+        <div class="h"><span>labs &amp; primários</span><span class="p">P0</span></div>
+        <p>Anthropic news e changelog do Claude Code · OpenAI · Google DeepMind · xAI · Moonshot/Kimi · DeepSeek · Mistral · <b>status pages</b>. A seção "Is Claude Down?" sai daqui.</p>
+      </div>
+      <div class="b">
+        <div class="h"><span>imprensa</span><span class="p p1">P1</span></div>
+        <p><b>Reuters Technology</b> · Bloomberg Tech · The Information · FT Tech · Ars Technica · Semafor Tech. Serve pra dinheiro, aquisição e regulação, não pra release de modelo.</p>
+      </div>
+      <div class="b">
+        <div class="h"><span>analistas</span><span class="p">P0</span></div>
+        <p>Import AI · Latent Space · Simon Willison · Interconnects · The Pragmatic Engineer · SemiAnalysis · Stratechery · Ethan Mollick. É de onde vem a leitura, não a notícia.</p>
+      </div>
+      <div class="b">
+        <div class="h"><span>benchmarks</span><span class="p p1">P1</span></div>
+        <p>Artificial Analysis · LMArena · SWE-bench · Cursor evals · goldiebench · engenharia da Databricks. <b>Sempre com a ressalva do grupo:</b> teste na codebase real vale mais.</p>
+      </div>
+      <div class="b">
+        <div class="h"><span>dev &amp; changelogs</span><span class="p p1">P1</span></div>
+        <p>GitHub changelog · Hacker News · Lobsters · blogs de Cloudflare, Vercel, Bun e Deno · releases de Claude Code, Codex, opencode e Orca. Vira a seção de ferramenta.</p>
+      </div>
+      <div class="b">
+        <div class="h"><span>captação &amp; VC</span><span class="p p1">P1</span></div>
+        <p>Crunchbase News · Fortune Term Sheet · Axios Pro Rata · StrictlyVC · PitchBook · Y Combinator · a16z e Sequoia. Quem levantou, quanto e pra fazer o quê.</p>
+      </div>
+      <div class="b">
+        <div class="h"><span>brasil</span><span class="p">P0</span></div>
+        <p><b>Brazil Journal</b> · Neofeed · Startups.com.br · Baguete · Akita on Rails · relatórios do Distrito e Sling Hub · Hub Goiás e SEBRAE GO. É o que dá cara local à publicação.</p>
+      </div>
+      <div class="b">
+        <div class="h"><span>fomento público</span><span class="p p2">P2</span></div>
+        <p>Finep · BNDES · FAPEG · editais estaduais de GO · ABStartups · Anpei. Entra por causa da ideia <b>Governo de Goiás x Programmers</b> — é o caminho institucional do M4.</p>
+      </div>
+      <div class="b">
+        <div class="h"><span>social</span><span class="p p1">P1</span></div>
+        <p>Lista curada no X com contas de lab, de ferramenta e de dev BR · r/ClaudeAI · r/LocalLLaMA · Discord da Anthropic. Alta relevância e alto ruído: exige filtro humano.</p>
+      </div>
+      <div class="b">
+        <div class="h"><span>automação</span><span class="p p2">—</span></div>
+        <p>RSS onde tiver, lista do X onde não tiver, e um <b>agente em cron</b> que abre um rascunho de pauta toda segunda. O editor começa de um rascunho, nunca de uma página em branco.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="lbl">regra que evita virar agregador</span>
+      Nada entra na edição só porque saiu. Entra se <b>alguém do grupo testou</b>, ou se muda uma decisão prática de quem lê: preço, limite, quebra, alternativa. O resto é link no rodapé, sem comentário.
+    </div>
+
+    <div class="push"></div>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 10 · PRIVACIDADE ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">privacidade</div>
+    <div class="mark">02-editorial</div>
+  </div>
+  <div class="main">
+    <h2>O problema que ninguém quer discutir</h2>
+
+    <div class="q"><span class="w">felipe</span> <span class="g">›</span> Mudar esse system prompt também pq não sei se a galera do newsletter quer saber dos meme que rolam aqui</div>
+
+    <p class="lead prose" style="margin-top:4mm">O felipe já apontou o problema, olhando pelo lado do leitor. Tem o outro lado: <em>o grupo é privado e a newsletter publica falas de pessoas reais, com nome.</em> Este documento faz exatamente isso — as citações das páginas anteriores são a demonstração.</p>
+
+    <p class="prose">Enquanto a audiência for o próprio grupo, ninguém liga. Quando um link viralizar fora e alguém achar a própria frase de bar publicada com nome, vira problema — e vira antes da gente estar pronto.</p>
+
+    <h3>as duas opções, sem meio-termo</h3>
+    <div class="diff">--- <span class="m">opção A · OPT-IN</span>
++++ <span class="p">opção B · OPT-OUT</span>   <span class="c">recomendação</span>
+<span class="a">@@ regra @@</span>
+<span class="m">-  só cita quem autorizou explicitamente</span>
+<span class="m">-  mais seguro, e mata a espontaneidade da edição</span>
+<span class="m">-  na prática ninguém responde o pedido de autorização</span>
+<span class="p">+  publica por padrão usando apelido ou primeiro nome</span>
+<span class="p">+  qualquer um pede remoção quando quiser, sem justificar</span>
+<span class="p">+  lista de opt-out versionada no repo, respeitada pra sempre</span></div>
+
+    <h3>o que nunca sai, em qualquer cenário</h3>
+    <ul>
+      <li><b>Valor de contrato, nome de cliente e preço cobrado.</b> Aparece no grupo com frequência e não pode sair nunca.</li>
+      <li><b>Carga tributária, faturamento ou CNPJ de qualquer membro.</b> É assunto de bar entre PJ, não é conteúdo.</li>
+      <li><b>Telefone, e-mail ou print com contato visível</b> — nada que identifique alguém além do apelido.</li>
+      <li><b>Vaga não-pública, processo seletivo ou fofoca de empresa.</b> Vaga só entra se já for anúncio aberto.</li>
+      <li><b>Print de tela com código de cliente</b>, credencial, token ou URL interna. Nem borrado.</li>
+      <li><b>Desabafo sobre chefe, empresa ou colega.</b> Se gerou risada no grupo, não gera fora dele.</li>
+    </ul>
+
+    <div class="note risk">
+      <span class="lbl">o mínimo antes da edição 002</span>
+      Um aviso fixado no grupo dizendo, em uma frase, que o que se fala ali <b>pode virar newsletter pública</b>, com apelido, e que basta pedir pra ficar de fora. Custa cinco minutos agora e evita a única briga capaz de matar o projeto.
+    </div>
+
+    <div class="push"></div>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 11 · DECISÕES ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">decisões abertas</div>
+    <div class="mark">pull request</div>
+  </div>
+  <div class="main">
+    <h2>Sete decisões que não são minhas</h2>
+    <p class="lead prose">Cada uma tem um <span class="mono" style="color:#55E0A0">default</span>. Se ninguém falar nada, vale o default e a gente segue.</p>
+
+    <div style="height:4mm"></div>
+
+    <ol class="q7">
+      <li><b>Nome nas citações: opt-in ou opt-out?</b>
+        <span class="def">default: opt-out com apelido + aviso fixado no grupo</span></li>
+
+      <li><b>Semanal mesmo, ou quinzenal?</b> Semanal cria hábito e queima gente. Quinzenal é sustentável e some do radar.
+        <span class="def">default: semanal, com escala de editor-da-semana</span></li>
+
+      <li><b>A newsletter é do grupo ou de uma marca própria?</b> "Programmers" é um grupo de WhatsApp fechado. Se a publicação crescer, vira marca com vida própria — e aí quem responde por ela?
+        <span class="def">default: marca própria; o grupo é a redação</span></li>
+
+      <li><b>Quem são os editores fixos?</b> Precisa de nome, não de voluntariado genérico. Sugestão: três em rodízio mais um dono do coletor.
+        <span class="def">default: Ricardo e felipe começam, abre pra mais dois</span></li>
+
+      <li><b>Entra dinheiro na jogada, e quando?</b> Patrocínio a partir de que audiência? Primeira turma do curso é paga ou gratuita? Isso muda o que precisa existir juridicamente.
+        <span class="def">default: tudo de graça até o fim do M2, decide no M3</span></li>
+
+      <li><b>O curso é de Claude Code ou de agentes de código?</b> Amarrar numa ferramenta é mais fácil de vender e mais fácil de ficar obsoleto.
+        <span class="def">default: Claude Code como veículo, princípios como conteúdo</span></li>
+
+      <li><b>A confra sai?</b> É o único item aqui que não depende de decisão estratégica nenhuma — só de alguém marcar uma data.
+        <span class="def">default: alguém escolhe uma data em Goiânia e a gente vai</span></li>
+    </ol>
+
+    <div class="note good">
+      <span class="lbl">como responder</span>
+      Manda no grupo mesmo, citando o número — <span class="mono">"Q3: discordo, tem que ser do grupo"</span> já serve. Quem preferir formal abre issue em <span class="mono">occult/programmers-log</span>. Tudo vira arquivo em <span class="mono">docs/</span> depois.
+    </div>
+
+    <p class="small prose" style="margin-top:5mm">Prazo sugerido: <strong>até sexta</strong>. Na segunda eu começo a escrever a pasta <span class="mono">docs/</span> com o que estiver decidido — e o que ninguém contestou entra como default.</p>
+
+    <div class="push"></div>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 12 · PRÓXIMOS PASSOS ═══════════ -->
+<section class="page">
+  <div class="rail">
+    <div class="num"></div><div class="rule"></div>
+    <div class="spine">próximos passos</div>
+    <div class="mark">eof</div>
+  </div>
+  <div class="main">
+    <h2>Se aprovar, é isto que acontece</h2>
+    <p class="lead prose">Nada aqui depende de ferramenta nova nem de dinheiro. Depende de alguém marcar data e de quatro semanas sem furar.</p>
+
+    <div style="height:4mm"></div>
+    <div class="rows">
+      <div class="r"><div class="k">esta semana</div><div class="v">Aviso de privacidade fixado no grupo · registrar o domínio · escalar o editor da <b>edição 002</b></div></div>
+      <div class="r"><div class="k">semana 2</div><div class="v">Escrever a pasta <span class="mono">docs/</span> completa no repo · publicar a 002 · abrir as issues do M1</div></div>
+      <div class="r"><div class="k">semana 3</div><div class="v">Landing no ar com captura de e-mail · arquivo público com a 001 e a 002 · edição 003</div></div>
+      <div class="r"><div class="k">semana 4</div><div class="v">Edição 004 · convidar gente de fora do grupo · fechar o M1 e reavaliar tudo isto aqui</div></div>
+    </div>
+
+    <div style="height:7mm"></div>
+
+    <div class="win">
+      <div class="bar">
+        <i style="background:#FF7E80"></i><i style="background:#F5B942"></i><i style="background:#55E0A0"></i>
+        <span class="t">git — programmers-log</span>
+      </div>
+      <div class="body" style="font-size:7.8pt;line-height:1.75">
+        <div class="ln"><span style="color:#6C7C8D">$</span> <span style="color:#E4ECF3">git log --oneline</span></div>
+        <div class="ln"><span style="color:#F5B942">5433974</span> <span style="color:#8798A8">Coletor whatsmeow + edição 001 do Programmers</span></div>
+        <div class="ln"><span style="color:#F5B942">43a242b</span> <span style="color:#8798A8">Initial commit</span></div>
+        <div class="ln" style="margin-top:5mm"><span style="color:#6C7C8D">$</span> <span style="color:#E4ECF3">git status</span></div>
+        <div class="ln"><span style="color:#8798A8">On branch main</span></div>
+        <div class="ln"><span style="color:#8798A8">Changes not staged for commit:</span></div>
+        <div class="ln"><span style="color:#55E0A0">        new file:   docs/</span></div>
+        <div class="ln"><span style="color:#55E0A0">        new file:   landing/</span></div>
+        <div class="ln"><span style="color:#FF7E80">        missing:    a opinião de vocês</span></div>
+        <div class="ln" style="margin-top:5mm"><span style="color:#6C7C8D">$</span> <span style="color:#E4ECF3">_</span><span class="caret"></span></div>
+      </div>
+    </div>
+
+    <div class="note good">
+      <span class="lbl">o que eu preciso de vocês</span>
+      Sete respostas curtas na página anterior, e um nome pra ser editor da <b>edição 002</b>. É isso. O resto eu toco.
+    </div>
+
+    <div class="push"></div>
+    <p class="small" style="text-align:center;font-family:var(--mono);font-size:7.2pt;
+       letter-spacing:.1em;color:var(--dim);line-height:1.9;margin-bottom:6mm">
+      escrito a partir da leitura do histórico recente do grupo<br>
+      discorde à vontade, é pra isso que existe
+    </p>
+    <div class="tail"><span>relatório de direção · v0.1</span><span>programmers.log</span></div>
+  </div>
+</section>
+
+</body>
+</html>
